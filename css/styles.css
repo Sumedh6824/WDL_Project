@@ -1,0 +1,293 @@
+/* Smart Canteen Pre Ordering System — Design System & Shared Styles */
+
+:root {
+  --ease-weighted: cubic-bezier(0.22, 1, 0.36, 1);
+  --surface-bg: #f8f8f7;
+  --surface-card: #ffffff;
+  --surface-muted: #f1f1ef;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --border-subtle: #e4e4e7;
+  --accent-primary: #ea580c;
+  --accent-primary-hover: #c2410c;
+  --accent-soft: #fff7ed;
+
+  /* Order Status Colors */
+  --status-pending-bg: #fef3c7;
+  --status-pending-text: #92400e;
+  --status-pending-border: #f59e0b;
+
+  --status-preparing-bg: #dbeafe;
+  --status-preparing-text: #1e40af;
+  --status-preparing-border: #3b82f6;
+
+  --status-ready-bg: #d1fae5;
+  --status-ready-text: #065f46;
+  --status-ready-border: #10b981;
+
+  --status-collected-bg: #f1f5f9;
+  --status-collected-text: #334155;
+  --status-collected-border: #94a3b8;
+}
+
+html {
+  font-family: "Manrope", system-ui, sans-serif;
+  background-color: var(--surface-bg);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface-bg);
+  color: var(--text-primary);
+  font-style: normal;
+}
+
+.font-mono-num {
+  font-family: "Geist Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   Named Text Styles (SKILL.md B1)
+   ========================================================= */
+.heading-1 { font-size: 3.75rem; line-height: 1; font-weight: 600; text-wrap: balance; }
+.heading-2 { font-size: 3rem; line-height: 1; font-weight: 600; text-wrap: balance; }
+.heading-3 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; text-wrap: balance; }
+.heading-4 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; text-wrap: balance; }
+.heading-5 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; text-wrap: balance; }
+.heading-6 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; text-wrap: balance; }
+
+.title-1 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; }
+.title-2 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
+.title-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+.title-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+.title-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+
+.body-1 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; text-wrap: pretty; }
+.body-2 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; text-wrap: pretty; }
+.body-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; text-wrap: pretty; }
+.body-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; text-wrap: pretty; }
+.body-5 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; text-wrap: pretty; }
+.body-6 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; text-wrap: pretty; }
+
+.button-lg { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
+.button-md { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.button-sm { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+.button-xsm { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+
+.caption-1 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+.caption-2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+.caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+.caption-4 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+.caption-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 400; }
+
+/* =========================================================
+   Buttons & Interactive States (SKILL.md B2, B7, B9)
+   ========================================================= */
+.btn-canteen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  transition: transform 300ms var(--ease-weighted), background-color 300ms var(--ease-weighted), opacity 300ms var(--ease-weighted);
+}
+
+.btn-canteen:hover:not(:disabled) {
+  background-color: var(--accent-primary-hover);
+}
+
+.btn-canteen:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-canteen:focus-visible,
+.btn-canteen-ghost:focus-visible,
+.btn-canteen-outline:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.btn-canteen:disabled {
+  background-color: #d4d4d8;
+  color: #71717a;
+  cursor: not-allowed;
+}
+
+.btn-canteen-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  transition: transform 300ms var(--ease-weighted), background-color 300ms var(--ease-weighted), border-color 300ms var(--ease-weighted);
+}
+
+.btn-canteen-outline:hover:not(:disabled) {
+  background-color: var(--surface-muted);
+  border-color: #d4d4d8;
+}
+
+.btn-canteen-outline:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* =========================================================
+   Cards & Surfaces (SKILL.md B3, B4, B7)
+   ========================================================= */
+.canteen-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  transition: transform 500ms var(--ease-weighted), box-shadow 300ms var(--ease-weighted), border-color 300ms var(--ease-weighted);
+}
+
+.canteen-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: #d4d4d8;
+  box-shadow: 0 8px 24px rgba(24, 24, 27, 0.06);
+}
+
+/* Nested radius: outer 16px - gap 12px = 4px, or outer 16px - gap 8px = 8px */
+.canteen-card-media {
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background-color: var(--surface-muted);
+}
+
+/* =========================================================
+   Floating Translucent Navbar (SKILL.md B7)
+   ========================================================= */
+.floating-nav {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+}
+
+.mobile-menu-panel {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: opacity 500ms var(--ease-weighted), transform 500ms var(--ease-weighted);
+}
+
+.mobile-menu-panel.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-12px);
+}
+
+.mobile-menu-link {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 400ms var(--ease-weighted), transform 400ms var(--ease-weighted);
+}
+
+.mobile-menu-panel.is-open .mobile-menu-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   Sticky Mobile Cart Bar Slide In
+   ========================================================= */
+.mobile-cart-bar {
+  transition: transform 500ms var(--ease-weighted), opacity 500ms var(--ease-weighted);
+}
+
+.mobile-cart-bar.is-hidden {
+  transform: translateY(120%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =========================================================
+   Status Badges & Stepper Colors
+   ========================================================= */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+}
+
+.status-pending {
+  background-color: var(--status-pending-bg);
+  color: var(--status-pending-text);
+  border-color: var(--status-pending-border);
+}
+
+.status-preparing {
+  background-color: var(--status-preparing-bg);
+  color: var(--status-preparing-text);
+  border-color: var(--status-preparing-border);
+}
+
+.status-ready {
+  background-color: var(--status-ready-bg);
+  color: var(--status-ready-text);
+  border-color: var(--status-ready-border);
+}
+
+.status-collected {
+  background-color: var(--status-collected-bg);
+  color: var(--status-collected-text);
+  border-color: var(--status-collected-border);
+}
+
+/* =========================================================
+   Skeleton Loading Pulse (Flat, no gradients)
+   ========================================================= */
+@keyframes flatPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.skeleton-flat {
+  background-color: #e4e4e7;
+  animation: flatPulse 1.4s var(--ease-weighted) infinite;
+}
+
+/* =========================================================
+   Toast Notification
+   ========================================================= */
+.canteen-toast {
+  transition: transform 500ms var(--ease-weighted), opacity 500ms var(--ease-weighted);
+}
+
+.canteen-toast.is-entering {
+  transform: translateY(16px);
+  opacity: 0;
+}
+
+/* =========================================================
+   Reduced Motion Support (SKILL.md B7)
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+  .canteen-card-hover:hover {
+    transform: none;
+  }
+}

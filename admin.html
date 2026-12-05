@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Desk · Smart Canteen</title>
+  <meta name="description" content="Manage incoming canteen orders, update preparation status, and toggle menu availability." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ea580c'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif'>SC</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#f8f8f7]">
+  <div id="navbar-root"></div>
+
+  <main id="main-content" class="flex-1 max-w-6xl w-full mx-auto px-4 pt-6 pb-16">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div>
+        <h1 class="heading-4 text-zinc-900">Canteen staff desk</h1>
+        <p class="caption-2 text-zinc-500">Manage live kitchen queue and menu stock availability</p>
+      </div>
+      <a href="index.html" class="btn-canteen-outline button-sm">
+        <i data-lucide="external-link" class="w-4 h-4"></i>
+        <span>Open student menu</span>
+      </a>
+    </div>
+
+    <!-- Summary Cards -->
+    <section aria-label="Daily summary" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+      <div class="canteen-card p-5">
+        <p class="caption-3 text-zinc-500 uppercase tracking-wider mb-1">Orders today</p>
+        <p id="stat-orders-today" class="heading-4 text-zinc-900 font-mono-num">0</p>
+      </div>
+      <div class="canteen-card p-5">
+        <p class="caption-3 text-zinc-500 uppercase tracking-wider mb-1">Pending queue</p>
+        <p id="stat-pending" class="heading-4 text-amber-700 font-mono-num">0</p>
+      </div>
+      <div class="canteen-card p-5">
+        <p class="caption-3 text-zinc-500 uppercase tracking-wider mb-1">Total revenue</p>
+        <p id="stat-revenue" class="heading-4 text-emerald-700 font-mono-num">₹0</p>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Incoming Orders Column -->
+      <section class="lg:col-span-2 flex flex-col gap-4" aria-label="Incoming orders">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="heading-5 text-zinc-900">Incoming orders</h2>
+          <div id="admin-status-filters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter orders by status">
+            <!-- Populated by admin.js -->
+          </div>
+        </div>
+
+        <div id="admin-orders-loading" class="flex flex-col gap-3">
+          <div class="canteen-card p-5 h-28 skeleton-flat"></div>
+          <div class="canteen-card p-5 h-28 skeleton-flat"></div>
+        </div>
+
+        <div id="admin-orders-empty" class="hidden canteen-card p-8 text-center">
+          <p class="title-3 text-zinc-900 mb-1">No orders in this filter</p>
+          <p class="caption-2 text-zinc-500">Switch status filters or wait for new student orders.</p>
+        </div>
+
+        <div id="admin-orders-list" class="hidden flex flex-col gap-3">
+          <!-- Populated by admin.js -->
+        </div>
+      </section>
+
+      <!-- Menu Availability Column -->
+      <section class="flex flex-col gap-4" aria-label="Menu availability">
+        <div>
+          <h2 class="heading-5 text-zinc-900">Menu availability</h2>
+          <p class="caption-2 text-zinc-500">Toggle items out of stock immediately</p>
+        </div>
+
+        <div id="admin-menu-loading" class="canteen-card p-4 h-64 skeleton-flat"></div>
+
+        <div id="admin-menu-error" class="hidden canteen-card p-6 text-center" role="alert">
+          <p class="title-3 text-red-700 mb-2">Could not load menu items</p>
+          <button type="button" id="admin-retry-menu" class="btn-canteen-outline button-sm">Retry</button>
+        </div>
+
+        <div id="admin-menu-list" class="hidden canteen-card p-3 flex flex-col divide-y divide-zinc-100 max-h-[640px] overflow-y-auto">
+          <!-- Populated by admin.js -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

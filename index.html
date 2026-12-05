@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu · Smart Canteen</title>
+  <meta name="description" content="Browse fresh campus canteen dishes, add items to your cart, and schedule a pickup slot." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ea580c'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif'>SC</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#f8f8f7]">
+  <div id="navbar-root"></div>
+
+  <main id="main-content" class="flex-1 max-w-6xl w-full mx-auto px-4 pt-6 pb-28 md:pb-12">
+    <!-- Hero / Header -->
+    <section class="mb-8">
+      <div class="max-w-[680px]">
+        <p class="caption-3 text-orange-600 uppercase tracking-wider mb-2">Campus Kitchen · Open 9:00 AM to 5:00 PM</p>
+        <h1 class="heading-3 md:heading-2 text-zinc-900 mb-3">Fresh campus meals,<br />ready when you arrive</h1>
+        <p class="body-3 text-zinc-600">Pick your favorites, choose a fifteen minute pickup window, and collect from the express counter.</p>
+      </div>
+    </section>
+
+    <!-- Search & Category Filter Bar -->
+    <section aria-label="Menu filters" class="mb-6 flex flex-col gap-4">
+      <div class="relative max-w-md">
+        <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input
+          type="search"
+          id="menu-search"
+          placeholder="Search burgers, pizza, tea..."
+          aria-label="Search menu items"
+          class="input input-bordered w-full pl-10 bg-white border-zinc-200 focus:border-orange-600 focus:outline-none rounded-xl body-5"
+        />
+      </div>
+
+      <div id="category-tabs" role="tablist" aria-label="Food categories" class="flex items-center gap-2 overflow-x-auto pb-2">
+        <!-- Populated by menu.js -->
+      </div>
+    </section>
+
+    <!-- Loading Skeleton Grid -->
+    <section id="menu-loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Loading menu">
+      <div class="canteen-card p-3 flex flex-col gap-3">
+        <div class="canteen-card-media skeleton-flat"></div>
+        <div class="h-5 w-2/3 rounded skeleton-flat"></div>
+        <div class="h-4 w-full rounded skeleton-flat"></div>
+        <div class="h-10 w-full rounded-lg skeleton-flat mt-2"></div>
+      </div>
+      <div class="canteen-card p-3 flex flex-col gap-3">
+        <div class="canteen-card-media skeleton-flat"></div>
+        <div class="h-5 w-1/2 rounded skeleton-flat"></div>
+        <div class="h-4 w-full rounded skeleton-flat"></div>
+        <div class="h-10 w-full rounded-lg skeleton-flat mt-2"></div>
+      </div>
+      <div class="canteen-card p-3 flex flex-col gap-3 hidden lg:flex">
+        <div class="canteen-card-media skeleton-flat"></div>
+        <div class="h-5 w-3/5 rounded skeleton-flat"></div>
+        <div class="h-4 w-full rounded skeleton-flat"></div>
+        <div class="h-10 w-full rounded-lg skeleton-flat mt-2"></div>
+      </div>
+    </section>
+
+    <!-- Error State -->
+    <section id="menu-error" class="hidden canteen-card p-8 text-center max-w-md mx-auto my-8" role="alert">
+      <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <h2 class="heading-6 text-zinc-900 mb-2">Unable to load menu</h2>
+      <p class="body-6 text-zinc-600 mb-4">Something went wrong while fetching today's dishes. Try reloading the page.</p>
+      <button type="button" id="retry-menu-btn" class="btn-canteen button-sm">Try again</button>
+    </section>
+
+    <!-- Empty State -->
+    <section id="menu-empty" class="hidden canteen-card p-8 text-center max-w-md mx-auto my-8">
+      <div class="w-12 h-12 rounded-xl bg-zinc-100 text-zinc-600 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="search-x" class="w-6 h-6"></i>
+      </div>
+      <h2 class="heading-6 text-zinc-900 mb-2">No matching dishes</h2>
+      <p class="body-6 text-zinc-600 mb-4">No items matched your search or selected category.</p>
+      <button type="button" id="reset-filters-btn" class="btn-canteen-outline button-sm">Show all items</button>
+    </section>
+
+    <!-- Menu Grid -->
+    <section id="menu-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Menu items">
+      <!-- Populated by menu.js -->
+    </section>
+  </main>
+
+  <!-- Sticky Mobile Bottom Cart Bar -->
+  <div id="mobile-cart-bar" class="mobile-cart-bar is-hidden fixed bottom-3 left-4 right-4 z-40 md:hidden">
+    <a href="cart.html" class="flex items-center justify-between px-4 py-3 rounded-2xl bg-zinc-900 text-white shadow-xl border border-zinc-800">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded-lg bg-orange-600 text-white flex items-center justify-center">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+        </span>
+        <div>
+          <p class="body-4 text-white"><span id="mobile-bar-count" class="font-mono-num">0</span> items in cart</p>
+          <p class="caption-5 text-zinc-300 font-mono-num">Total <span id="mobile-bar-total">₹0</span></p>
+        </div>
+      </div>
+      <span class="button-sm text-orange-400 inline-flex items-center gap-1">
+        <span>View cart</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </span>
+    </a>
+  </div>
+
+  <div id="footer-root"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

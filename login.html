@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In · Smart Canteen</title>
+  <meta name="description" content="Sign in to order fresh campus meals and skip the canteen queue." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ea580c'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif'>SC</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#f8f8f7]">
+  <main id="main-content" class="flex-1 flex items-center justify-center px-4 py-12">
+    <section class="w-full max-w-md">
+      <div class="canteen-card p-8">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-10 h-10 rounded-xl bg-orange-600 text-white flex items-center justify-center">
+            <i data-lucide="utensils" class="w-5 h-5"></i>
+          </span>
+          <div>
+            <h1 class="heading-5 text-zinc-900">Smart Canteen</h1>
+            <p class="caption-2 text-zinc-500">Order ahead and pick up on time</p>
+          </div>
+        </div>
+
+        <!-- Role Switch Tabs -->
+        <div role="tablist" aria-label="Sign in role" class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-zinc-100 border border-zinc-200 mb-6">
+          <button
+            type="button"
+            role="tab"
+            id="tab-student"
+            aria-selected="true"
+            class="py-2 px-3 rounded-lg button-sm bg-white text-zinc-900 shadow-sm transition-colors duration-300"
+          >
+            Student Login
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-staff"
+            aria-selected="false"
+            class="py-2 px-3 rounded-lg button-sm text-zinc-600 hover:text-zinc-900 transition-colors duration-300"
+          >
+            Canteen Staff
+          </button>
+        </div>
+
+        <!-- Student Login Form -->
+        <form id="login-form" novalidate class="flex flex-col gap-4">
+          <div>
+            <label for="student-name" class="title-4 text-zinc-800 block mb-2">Student name</label>
+            <input
+              type="text"
+              id="student-name"
+              name="studentName"
+              autocomplete="name"
+              placeholder="e.g. Ananya Sharma"
+              required
+              class="input input-bordered w-full bg-white border-zinc-300 focus:border-orange-600 focus:outline-none rounded-lg body-3"
+            />
+          </div>
+
+          <div>
+            <label for="student-id" class="title-4 text-zinc-800 block mb-2">Student ID</label>
+            <input
+              type="text"
+              id="student-id"
+              name="studentId"
+              placeholder="e.g. CS2409"
+              required
+              class="input input-bordered w-full bg-white border-zinc-300 focus:border-orange-600 focus:outline-none rounded-lg body-3 font-mono-num uppercase"
+            />
+          </div>
+
+          <div id="login-error" role="alert" class="hidden p-3 rounded-lg border border-red-200 bg-red-50 text-red-800 caption-1 flex items-center gap-2">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+            <span id="login-error-text"></span>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn-canteen button-md w-full mt-2">
+            <span>Continue to menu</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <!-- Canteen Staff Login Form -->
+        <form id="staff-login-form" novalidate class="hidden flex flex-col gap-4">
+          <div>
+            <label for="staff-name" class="title-4 text-zinc-800 block mb-2">Staff name</label>
+            <input
+              type="text"
+              id="staff-name"
+              name="staffName"
+              autocomplete="name"
+              placeholder="e.g. Rajesh Verma"
+              required
+              class="input input-bordered w-full bg-white border-zinc-300 focus:border-orange-600 focus:outline-none rounded-lg body-3"
+            />
+          </div>
+
+          <div>
+            <label for="staff-id" class="title-4 text-zinc-800 block mb-2">Staff ID</label>
+            <input
+              type="text"
+              id="staff-id"
+              name="staffId"
+              placeholder="e.g. STF101"
+              required
+              class="input input-bordered w-full bg-white border-zinc-300 focus:border-orange-600 focus:outline-none rounded-lg body-3 font-mono-num uppercase"
+            />
+          </div>
+
+          <div id="staff-login-error" role="alert" class="hidden p-3 rounded-lg border border-red-200 bg-red-50 text-red-800 caption-1 flex items-center gap-2">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+            <span id="staff-login-error-text"></span>
+          </div>
+
+          <button type="submit" id="staff-submit-btn" class="btn-canteen button-md w-full mt-2">
+            <i data-lucide="chef-hat" class="w-4 h-4"></i>
+            <span>Open staff desk</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

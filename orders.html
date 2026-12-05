@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders · Smart Canteen</title>
+  <meta name="description" content="View your past canteen orders, track live status, or reorder your favorite meals." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ea580c'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif'>SC</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#f8f8f7]">
+  <div id="navbar-root"></div>
+
+  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 pt-6 pb-16">
+    <div class="flex items-center justify-between gap-4 mb-6">
+      <div>
+        <h1 class="heading-4 text-zinc-900">My orders</h1>
+        <p class="caption-2 text-zinc-500">Track active pickups or reorder past meals</p>
+      </div>
+      <a href="index.html" class="btn-canteen-outline button-sm">
+        <i data-lucide="utensils" class="w-4 h-4"></i>
+        <span>Browse menu</span>
+      </a>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <section id="orders-loading" class="flex flex-col gap-4">
+      <div class="canteen-card p-6 h-32 skeleton-flat"></div>
+      <div class="canteen-card p-6 h-32 skeleton-flat"></div>
+    </section>
+
+    <!-- Empty State -->
+    <section id="orders-empty" class="hidden canteen-card p-8 text-center max-w-md mx-auto my-8">
+      <div class="w-12 h-12 rounded-xl bg-zinc-100 text-zinc-600 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="receipt" class="w-6 h-6"></i>
+      </div>
+      <h2 class="heading-6 text-zinc-900 mb-2">No orders yet</h2>
+      <p class="body-6 text-zinc-600 mb-6">Your placed canteen orders will appear here once you check out.</p>
+      <a href="index.html" class="btn-canteen button-md">Explore menu</a>
+    </section>
+
+    <!-- Orders List -->
+    <section id="orders-list" class="hidden flex flex-col gap-4" aria-label="Past orders">
+      <!-- Populated by orders.js -->
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

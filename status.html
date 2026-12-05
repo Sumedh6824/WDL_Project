@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Status · Smart Canteen</title>
+  <meta name="description" content="Track your campus canteen order progress live from kitchen prep to pickup." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ea580c'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif'>SC</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#f8f8f7]">
+  <div id="navbar-root"></div>
+
+  <main id="main-content" class="flex-1 max-w-3xl w-full mx-auto px-4 pt-6 pb-16">
+    <div class="flex items-center justify-between gap-4 mb-6">
+      <div>
+        <h1 class="heading-4 text-zinc-900">Order status</h1>
+        <p class="caption-2 text-zinc-500">Live updates every few seconds</p>
+      </div>
+      <a href="orders.html" class="btn-canteen-outline button-sm">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>My orders</span>
+      </a>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <section id="status-loading" class="canteen-card p-6 flex flex-col gap-4">
+      <div class="h-8 w-40 rounded skeleton-flat"></div>
+      <div class="h-24 w-full rounded-xl skeleton-flat"></div>
+      <div class="h-32 w-full rounded-xl skeleton-flat"></div>
+    </section>
+
+    <!-- Empty / Not Found State -->
+    <section id="status-empty" class="hidden canteen-card p-8 text-center max-w-md mx-auto my-8">
+      <div class="w-12 h-12 rounded-xl bg-zinc-100 text-zinc-600 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="receipt" class="w-6 h-6"></i>
+      </div>
+      <h2 class="heading-6 text-zinc-900 mb-2">Order not found</h2>
+      <p class="body-6 text-zinc-600 mb-6">We could not locate that order number. Check your order history or place a new order.</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="orders.html" class="btn-canteen-outline button-sm">View my orders</a>
+        <a href="index.html" class="btn-canteen button-sm">Browse menu</a>
+      </div>
+    </section>
+
+    <!-- Order Tracker Content -->
+    <section id="status-content" class="hidden flex flex-col gap-6">
+      <article class="canteen-card p-6">
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-zinc-200">
+          <div>
+            <p class="caption-3 text-zinc-500 uppercase tracking-wider mb-1">Order number</p>
+            <h2 id="status-order-number" class="heading-4 text-zinc-900 font-mono-num">#CN-1042</h2>
+            <p id="status-placed-at" class="caption-2 text-zinc-500 mt-1"></p>
+          </div>
+          <div class="text-left sm:text-right">
+            <p class="caption-3 text-zinc-500 uppercase tracking-wider mb-1">Pickup window</p>
+            <p id="status-pickup-slot" class="title-2 text-zinc-900 font-mono-num"></p>
+            <div id="status-current-badge" class="mt-2"></div>
+          </div>
+        </div>
+
+        <!-- 4 Step Progress Tracker -->
+        <div class="py-6">
+          <ol id="status-stepper" class="grid grid-cols-1 sm:grid-cols-4 gap-3" aria-label="Order progress steps">
+            <!-- Populated by status.js -->
+          </ol>
+        </div>
+
+        <!-- Items List -->
+        <div class="pt-4 border-t border-zinc-200">
+          <h3 class="title-3 text-zinc-900 mb-3">Ordered items</h3>
+          <ul id="status-items-list" class="flex flex-col gap-2 mb-4">
+            <!-- Populated by status.js -->
+          </ul>
+          <div class="flex items-center justify-between pt-3 border-t border-zinc-200">
+            <span class="title-3 text-zinc-700">Total amount</span>
+            <span id="status-total" class="heading-6 text-zinc-900 font-mono-num">₹0</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/status.js"></script>
+</body>
+</html>

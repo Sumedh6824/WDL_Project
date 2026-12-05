@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart · Smart Canteen</title>
+  <meta name="description" content="Review your canteen cart, choose a pickup time slot, and place your order." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ea580c'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif'>SC</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#f8f8f7]">
+  <div id="navbar-root"></div>
+
+  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 pt-6 pb-16">
+    <div class="flex items-center justify-between gap-4 mb-6">
+      <div>
+        <h1 class="heading-4 text-zinc-900">Your cart</h1>
+        <p class="caption-2 text-zinc-500">Review items and pick a convenient pickup slot</p>
+      </div>
+      <a href="index.html" class="btn-canteen-outline button-sm">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Back to menu</span>
+      </a>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <section id="cart-loading" class="canteen-card p-6 flex flex-col gap-4">
+      <div class="h-16 rounded-xl skeleton-flat"></div>
+      <div class="h-16 rounded-xl skeleton-flat"></div>
+    </section>
+
+    <!-- Empty Cart State -->
+    <section id="cart-empty" class="hidden canteen-card p-8 text-center max-w-md mx-auto my-8">
+      <div class="w-12 h-12 rounded-xl bg-zinc-100 text-zinc-600 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+      </div>
+      <h2 class="heading-6 text-zinc-900 mb-2">Your cart is empty</h2>
+      <p class="body-6 text-zinc-600 mb-6">Add freshly made snacks, meals, or beverages from the menu to get started.</p>
+      <a href="index.html" class="btn-canteen button-md">Browse menu</a>
+    </section>
+
+    <!-- Active Cart Layout -->
+    <section id="cart-content" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 flex flex-col gap-4" id="cart-items-list">
+        <!-- Populated by cart.js -->
+      </div>
+
+      <aside class="canteen-card p-6 h-fit flex flex-col gap-4">
+        <h2 class="heading-6 text-zinc-900">Order summary</h2>
+
+        <div class="flex flex-col gap-2 py-3 border-y border-zinc-200">
+          <div class="flex items-center justify-between body-5 text-zinc-600">
+            <span>Items</span>
+            <span id="summary-count" class="font-mono-num">0</span>
+          </div>
+          <div class="flex items-center justify-between title-2 text-zinc-900">
+            <span>Total payable</span>
+            <span id="summary-total" class="font-mono-num">₹0</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="title-4 text-zinc-800 block mb-2">Pickup window</p>
+          <div class="p-3 rounded-lg bg-orange-50 border border-orange-200 flex items-start gap-2.5">
+            <i data-lucide="clock" class="w-4 h-4 text-orange-600 shrink-0 mt-0.5"></i>
+            <div>
+              <p id="pickup-window-text" class="body-4 text-zinc-900">Collect within 15 minutes</p>
+              <p class="caption-5 text-zinc-600 mt-0.5">Your order will be ready at the express counter within 15 minutes of placing it.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="cart-error" role="alert" class="hidden p-3 rounded-lg border border-red-200 bg-red-50 text-red-800 caption-1 flex items-center gap-2">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+          <span id="cart-error-text"></span>
+        </div>
+
+        <button type="button" id="place-order-btn" class="btn-canteen button-md w-full mt-2">
+          <span>Place order</span>
+          <i data-lucide="check" class="w-4 h-4"></i>
+        </button>
+      </aside>
+    </section>
+
+    <!-- Order Placed Confirmation -->
+    <section id="order-confirmation" class="hidden canteen-card p-8 text-center max-w-lg mx-auto my-8">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+      </div>
+      <p class="caption-3 text-emerald-700 uppercase tracking-wider mb-1">Order confirmed</p>
+      <h2 class="heading-4 text-zinc-900 mb-2 font-mono-num" id="confirmed-order-number">#CN-1042</h2>
+      <p class="body-3 text-zinc-600 mb-6" id="confirmed-order-meta">Your order has been sent to the kitchen.</p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a id="track-order-link" href="status.html" class="btn-canteen button-md w-full sm:w-auto">
+          <i data-lucide="clock" class="w-4 h-4"></i>
+          <span>Track order</span>
+        </a>
+        <a href="index.html" class="btn-canteen-outline button-md w-full sm:w-auto">Order more items</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
